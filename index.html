@@ -8,33 +8,29 @@
         :root { --primary: #2563eb; --danger: #ef4444; --success: #22c55e; --bg: #f8fafc; }
         body { font-family: 'Inter', -apple-system, sans-serif; margin: 0; background: var(--bg); color: #1e293b; scroll-behavior: smooth; }
         
-        /* Шапка */
         nav { display: flex; justify-content: space-between; padding: 1rem 10%; background: #fff; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
         
-        /* Главный блок */
         .hero { padding: 80px 10%; text-align: center; background: white; border-bottom: 1px solid #e2e8f0; }
         .container { max-width: 800px; margin: 0 auto; }
         .search-group { display: flex; gap: 10px; margin: 30px 0; }
         input { flex: 1; padding: 15px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 16px; outline: none; }
         input:focus { border-color: var(--primary); }
+        
         button { padding: 15px 30px; background: var(--primary); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; transition: 0.3s; }
         button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
 
-        /* Результаты */
-        #results { display: none; margin-top: 20px; padding: 25px; border-radius: 16px; background: #f1f5f9; text-align: left; }
+        #results { display: none; margin-top: 20px; padding: 25px; border-radius: 16px; background: #f1f5f9; text-align: left; transition: 0.5s; }
 
-        /* Изображения безопасности */
+        .features { padding: 80px 10%; background: white; text-align: center; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px; }
+        .f-item { padding: 20px; border-radius: 12px; background: #f8fafc; transition: 0.3s; }
+        .f-item:hover { background: #eff6ff; }
+        .f-icon { font-size: 40px; margin-bottom: 15px; }
+
         .security-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0; }
         .img-card { height: 200px; border-radius: 15px; background-size: cover; background-position: center; position: relative; overflow: hidden; border: 1px solid #ddd; }
         .img-card span { position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.6); color: white; padding: 8px; font-size: 0.8rem; }
-
-        /* Блок возможностей (4+ функции) */
-        .features { padding: 80px 10%; background: white; text-align: center; }
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px; }
-        .f-item { padding: 20px; border-radius: 12px; transition: 0.3s; background: #f8fafc; }
-        .f-item:hover { background: #eff6ff; }
-        .f-icon { font-size: 40px; margin-bottom: 15px; }
 
         footer { padding: 40px; text-align: center; border-top: 1px solid #eee; font-size: 0.9rem; }
     </style>
@@ -55,23 +51,16 @@
         <p>Используйте мощь ИИ и глобальных баз данных для проверки ссылок на мошенничество.</p>
         
         <div class="search-group">
-            <input type="text" id="urlInput" placeholder="Вставьте ссылку для анализа (например, sber-bonus.ru)">
+            <input type="text" id="urlInput" placeholder="Вставьте ссылку (например, free-robux-scam.com)">
             <button onclick="checkSafety()">Сканировать</button>
         </div>
 
         <div id="results"></div>
 
-        <!-- Фотки про безопасность -->
         <div class="security-images">
-            <div class="img-card" style="background-image: url('https://unsplash.com')">
-                <span>Защита данных</span>
-            </div>
-            <div class="img-card" style="background-image: url('https://unsplash.com')">
-                <span>Мониторинг сети</span>
-            </div>
-            <div class="img-card" style="background-image: url('https://unsplash.com')">
-                <span>Анализ кода</span>
-            </div>
+            <div class="img-card" style="background-image: url('https://unsplash.com')"><span>Защита данных</span></div>
+            <div class="img-card" style="background-image: url('https://unsplash.com')"><span>Мониторинг сети</span></div>
+            <div class="img-card" style="background-image: url('https://unsplash.com')"><span>Анализ кода</span></div>
         </div>
     </div>
 </header>
@@ -87,7 +76,7 @@
         <div class="f-item">
             <div class="f-icon">🕵️</div>
             <h3>Детектор фишинга</h3>
-            <p>Выявляет поддельные страницы банков и социальных сетей за доли секунды.</p>
+            <p>Выявляет поддельные страницы банков и соцсетей за доли секунды.</p>
         </div>
         <div class="f-item">
             <div class="f-icon">📅</div>
@@ -97,53 +86,57 @@
         <div class="f-item">
             <div class="f-icon">🚀</div>
             <h3>Zero-Day защита</h3>
-            <p>Обнаруживает даже самые новые угрозы, которые еще не попали в антивирусы.</p>
+            <p>Обнаруживает новые угрозы, которые еще не попали в антивирусы.</p>
         </div>
     </div>
 </section>
 
 <footer id="support">
-    <p><b>Научный проект 2024</b> — Инструмент для повышения киберграмотности</p>
-    <p style="color: #64748b">Сделано с использованием HTML/CSS и IPQualityScore API</p>
+    <p><b>Научный проект 2026</b> — Инструмент для повышения киберграмотности</p>
+    <p style="color: #64748b">Технология: IPQualityScore API</p>
 </footer>
 
 <script>
     async function checkSafety() {
         const url = document.getElementById('urlInput').value;
         const resDiv = document.getElementById('results');
-        const API_KEY = 'jXtlxgDEcaky5inQhCYQAObSKottnrBL'; // Замените на ключ от IPQualityScore
+        const API_KEY = 'jXtlxgDEcaky5inQhCYQAObSKottnrBL'; 
 
         if (!url) return alert("Пожалуйста, введите URL!");
-        if (API_KEY === 'jXtlxgDEcaky5inQhCYQAObSKottnrBL') return alert("Не забудь вставить ключ API в код!");
 
         resDiv.style.display = "block";
         resDiv.innerHTML = "⏳ Проверка в облаке безопасности...";
 
         try {
-            const response = await fetch(`https://ipqualityscore.com{API_KEY}/${encodeURIComponent(url)}`);
+            // Исправленный путь запроса к API
+            const apiUrl = `https://ipqualityscore.com{API_KEY}/${encodeURIComponent(url)}`;
+            
+            const response = await fetch(apiUrl);
             const data = await response.json();
 
             if (data.success) {
                 const score = data.risk_score;
                 const isBad = score > 50;
                 
-                resDiv.style.borderLeft = `10px solid ${isBad ? 'red' : 'green'}`;
+                resDiv.style.borderLeft = `10px solid ${isBad ? '#ef4444' : '#22c55e'}`;
                 resDiv.innerHTML = `
-                    <h2 style="color:${isBad ? 'red' : 'green'}">${isBad ? '⚠️ Объект опасен!' : '✅ Угроз не найдено'}</h2>
+                    <h2 style="color:${isBad ? '#ef4444' : '#22c55e'}">${isBad ? '⚠️ Объект опасен!' : '✅ Угроз не найдено'}</h2>
                     <p>Рейтинг риска: <b>${score} из 100</b></p>
-                    <ul>
-                        <li>Фишинг: ${data.phishing ? 'Да ❌' : 'Нет ✅'}</li>
-                        <li>Вредоносный код: ${data.malware ? 'Да ❌' : 'Нет ✅'}</li>
-                        <li>Домен: ${data.domain}</li>
-                        <li>IP адрес: ${data.ip_address || 'скрыт'}</li>
+                    <ul style="list-style: none; padding: 0; line-height: 2;">
+                        <li>🔎 Фишинг: <b>${data.phishing ? 'ДА' : 'Нет'}</b></li>
+                        <li>☣️ Вредоносное ПО: <b>${data.malware ? 'ДА' : 'Нет'}</b></li>
+                        <li>🌐 Домен: <b>${data.domain}</b></li>
+                        <li>🏢 Регистратор: ${data.registrar || 'Нет данных'}</li>
                     </ul>
                 `;
+            } else {
+                resDiv.innerHTML = "❌ Ошибка API: " + (data.message || "Неверный запрос");
             }
         } catch (e) {
-            resDiv.innerHTML = "❌ Ошибка подключения. Проверьте консоль браузера.";
+            console.error(e);
+            resDiv.innerHTML = "❌ Ошибка соединения. Проверьте консоль браузера.";
         }
     }
 </script>
-
 </body>
 </html>
